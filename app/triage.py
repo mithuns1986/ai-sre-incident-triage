@@ -2,8 +2,8 @@ import re
 from app.models import Incident, TriageResponse
 
 SECRET_PATTERNS = [
-    re.compile(r"(?i)(authorization\\s*:\\s*bearer\\s+)[^\\s,;]+"),
-    re.compile(r"(?i)((?:api[_-]?key|secret|password|token)\\s*[=:]\\s*)[^\\s,;]+"),
+    re.compile(r"(?i)(authorization\s*:\s*bearer\s+)[^\s,;]+"),
+    re.compile(r"(?i)((?:api[_-]?key|secret|password|token)\s*[=:]\s*)[^\s,;]+"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
 ]
 
@@ -41,7 +41,7 @@ RULES = [
 def redact(text: str) -> str:
     value = text[:12000]
     for pattern in SECRET_PATTERNS:
-        value = pattern.sub(r"\\1[REDACTED]", value)
+        value = pattern.sub(r"\1[REDACTED]", value)
     return value
 
 
