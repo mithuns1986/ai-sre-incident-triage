@@ -1,0 +1,17 @@
+services:
+  triage-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_API_URL: ${LLM_API_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_SEND_LOGS: ${LLM_SEND_LOGS:-false}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
