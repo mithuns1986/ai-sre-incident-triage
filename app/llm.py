@@ -6,6 +6,10 @@ from app.models import Incident, TriageResponse
 from app.triage import redact
 
 
+def _safe_map(values: dict[str, str]) -> dict[str, str]:
+    return {str(key): redact(str(value))[:500] for key, value in values.items()}
+
+
 def enrich(incident: Incident, result: TriageResponse) -> TriageResponse:
     """Optional OpenAI-compatible enrichment. Never executes tools or remediation."""
     if os.getenv("LLM_ENABLED", "false").lower() != "true":
@@ -17,12 +21,12 @@ def enrich(incident: Incident, result: TriageResponse) -> TriageResponse:
         return result
 
     context = {
-        "alertname": incident.alertname,
+        "alertname": redact(incident.alertname),
         "severity": incident.severity,
         "summary": redact(incident.summary),
         "description": redact(incident.description),
-        "labels": incident.labels,
-        "annotations": incident.annotations,
+        "labels": _safe_map(incident.labels),
+        "annotations": _safe_map(incident.annotations),
         "rule_based_findings": result.model_dump(),
     }
     if os.getenv("LLM_SEND_LOGS", "false").lower() == "true":
