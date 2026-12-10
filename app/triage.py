@@ -41,7 +41,10 @@ RULES = [
 def redact(text: str) -> str:
     value = text[:12000]
     for pattern in SECRET_PATTERNS:
-        value = pattern.sub(r"\1[REDACTED]", value)
+        value = pattern.sub(
+            lambda match: (match.group(1) if match.lastindex else "") + "[REDACTED]",
+            value,
+        )
     return value
 
 
