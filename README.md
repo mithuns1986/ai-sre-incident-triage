@@ -60,7 +60,7 @@ OpenAPI docs: http://localhost:8000/docs
 docker compose up --build
 ```
 
-The API is exposed on port 8000. The Compose file also includes a Prometheus + Alertmanager demo configuration. Prometheus scraping and alert delivery are illustrative; see `observability/`.
+The API is exposed on port 8000. The current Compose file starts the triage API only. The files under `observability/` are configuration examples, not a complete Prometheus/Alertmanager stack yet. You can test the Alertmanager-compatible webhook immediately with the sample payload below.
 
 ## API
 
@@ -84,6 +84,20 @@ Accepts a normalized incident object:
 ### `POST /webhook/alertmanager`
 
 Accepts the standard Alertmanager envelope with `alerts[]`, `labels`, `annotations`, `startsAt`, and `status`. Each alert receives its own triage result.
+
+Test the webhook with the included sample:
+
+```bash
+curl -sS http://localhost:8000/webhook/alertmanager \\
+  -H 'Content-Type: application/json' \\
+  --data-binary @examples/alertmanager-crashloop-webhook.json
+```
+
+PowerShell:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/webhook/alertmanager -ContentType 'application/json' -InFile .\\examples\\alertmanager-crashloop-webhook.json
+```
 
 ### Example response
 
