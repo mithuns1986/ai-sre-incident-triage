@@ -1,0 +1,36 @@
+{
+  "receiver": "incident-triage",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubernetesPodCrashLooping",
+        "severity": "critical",
+        "namespace": "payments",
+        "pod": "payments-api-7f8d9c-abcde",
+        "container": "api",
+        "service": "payments-api"
+      },
+      "annotations": {
+        "summary": "Payments API container is repeatedly restarting",
+        "description": "CrashLoopBackOff has been observed for 10 minutes. Recent rollout completed shortly before the alert."
+      },
+      "startsAt": "2026-12-10T10:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus:9090/graph"
+    }
+  ],
+  "groupLabels": {
+    "alertname": "KubernetesPodCrashLooping",
+    "namespace": "payments"
+  },
+  "commonLabels": {
+    "alertname": "KubernetesPodCrashLooping",
+    "severity": "critical"
+  },
+  "commonAnnotations": {
+    "summary": "Payments API container is repeatedly restarting"
+  },
+  "externalURL": "http://alertmanager:9093"
+}
