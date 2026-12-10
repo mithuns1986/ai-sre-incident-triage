@@ -1,0 +1,11 @@
+{
+  "alertname": "KubernetesPodCrashLooping",
+  "severity": "critical",
+  "namespace": "payments",
+  "pod": "payments-api-7f8d9c-abcde",
+  "container": "api",
+  "service": "payments-api",
+  "summary": "Container is repeatedly restarting",
+  "description": "CrashLoopBackOff observed for 10 minutes after deployment",
+  "logs": "ERROR startup failed: database connection pool exhausted"
+}
